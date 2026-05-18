@@ -37,13 +37,13 @@ export function MarketplaceContent({ listings }: MarketplaceContentProps) {
 
         {/* Listings Grid */}
         <div className="flex-1">
-          {/* Sort */}
-          <div className="flex items-center justify-between mb-6">
-            <p className="text-sm text-muted-foreground">
-              {t('showing')} {listings.length} {t('listings')}
+          {/* Sort and Results Count */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 py-3 px-4 bg-gray-50 rounded-xl">
+            <p className="text-sm text-muted-foreground font-medium">
+              {t('showing')} <span className="text-wood font-semibold">{listings.length}</span> {t('listings')}
             </p>
             <Select defaultValue="newest">
-              <SelectTrigger className="w-40">
+              <SelectTrigger className="w-full sm:w-44 bg-white">
                 <SelectValue placeholder={t('sortBy')} />
               </SelectTrigger>
               <SelectContent>
@@ -55,22 +55,22 @@ export function MarketplaceContent({ listings }: MarketplaceContentProps) {
             </Select>
           </div>
 
-          {/* Grid */}
+          {/* Grid - Increased gap for mobile */}
           {listings.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
               {listings.map((listing) => (
                 <ListingCard key={listing.id} listing={listing} />
               ))}
             </div>
           ) : (
-            <div className="text-center py-12">
+            <div className="text-center py-16 bg-gray-50 rounded-xl">
               <p className="text-muted-foreground">{t('noTimberListings')}</p>
             </div>
           )}
 
           {/* Pagination placeholder */}
-          <div className="mt-8 flex justify-center">
-            <p className="text-sm text-muted-foreground">
+          <div className="mt-10 flex justify-center">
+            <p className="text-sm text-muted-foreground bg-gray-50 px-4 py-2 rounded-full">
               {t('showingPage')} 1 {t('of')} 1
             </p>
           </div>

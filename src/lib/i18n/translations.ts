@@ -341,6 +341,20 @@ export const translations = {
     category_Molding: 'Molding',
     category_Other: 'Other',
 
+    // Additional Timber Categories
+    category_Blanks: 'Timber Blanks',
+    category_Slabs: 'Wood Slabs',
+    category_Beams: 'Beams',
+    category_Posts: 'Posts',
+    category_Strips: 'Strips',
+    category_Blocks: 'Wood Blocks',
+    category_Turning: 'Turning Blanks',
+    category_Firewood: 'Firewood',
+    category_Chips: 'Wood Chips',
+    category_Sawdust: 'Sawdust',
+    category_Pallets: 'Pallets',
+    category_Crates: 'Crates',
+
     // Dashboard Sidebar
     overview: 'Overview',
 
@@ -828,6 +842,20 @@ export const translations = {
     category_Decking: 'أرضيات خارجية',
     category_Molding: 'زخارف',
     category_Other: 'أخرى',
+
+    // Additional Timber Categories
+    category_Blanks: 'قطع خشبية خام',
+    category_Slabs: 'ألواح خشبية',
+    category_Beams: 'عوارض',
+    category_Posts: 'أعمدة',
+    category_Strips: 'شرائح',
+    category_Blocks: 'كتل خشبية',
+    category_Turning: 'قطع الخراطة',
+    category_Firewood: 'حطب',
+    category_Chips: 'رقائق خشبية',
+    category_Sawdust: 'نشارة الخشب',
+    category_Pallets: 'منصات نقالة',
+    category_Crates: 'صناديق خشبية',
 
     // Dashboard Sidebar
     overview: 'نظرة عامة',

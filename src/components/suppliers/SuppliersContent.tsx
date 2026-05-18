@@ -31,17 +31,17 @@ export function SuppliersContent({ suppliers }: SuppliersContentProps) {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row gap-4 mb-8 p-4 bg-gray-50 rounded-xl">
         <div className="relative flex-1 max-w-md">
           <Search className={`absolute top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground ${isRTL ? 'right-3' : 'left-3'}`} />
           <Input
             type="search"
             placeholder={t('searchSuppliers')}
-            className={isRTL ? 'pr-10' : 'pl-10'}
+            className={`bg-white ${isRTL ? 'pr-10' : 'pl-10'}`}
           />
         </div>
         <Select defaultValue="all">
-          <SelectTrigger className="w-full sm:w-48">
+          <SelectTrigger className="w-full sm:w-48 bg-white">
             <SelectValue placeholder={t('country')} />
           </SelectTrigger>
           <SelectContent>
@@ -54,7 +54,7 @@ export function SuppliersContent({ suppliers }: SuppliersContentProps) {
           </SelectContent>
         </Select>
         <Select defaultValue="rating">
-          <SelectTrigger className="w-full sm:w-40">
+          <SelectTrigger className="w-full sm:w-40 bg-white">
             <SelectValue placeholder={t('sortBy')} />
           </SelectTrigger>
           <SelectContent>
@@ -66,23 +66,30 @@ export function SuppliersContent({ suppliers }: SuppliersContentProps) {
         </Select>
       </div>
 
+      {/* Results Count */}
+      <div className="flex justify-center mb-6">
+        <p className="text-sm text-muted-foreground font-medium">
+          {t('showingSuppliers')} <span className="text-wood font-semibold">{suppliers.length}</span> {t('suppliersCount')}
+        </p>
+      </div>
+
       {/* Suppliers Grid */}
       {suppliers.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
           {suppliers.map((supplier) => (
             <SupplierCard key={supplier.id} supplier={supplier} />
           ))}
         </div>
       ) : (
-        <div className="text-center py-12">
+        <div className="text-center py-16 bg-gray-50 rounded-xl">
           <p className="text-muted-foreground">{t('noSuppliersFound')}</p>
         </div>
       )}
 
       {/* Pagination placeholder */}
-      <div className="mt-8 flex justify-center">
-        <p className="text-sm text-muted-foreground">
-          {t('showingSuppliers')} {suppliers.length} {t('suppliersCount')}
+      <div className="mt-10 flex justify-center">
+        <p className="text-sm text-muted-foreground bg-gray-50 px-4 py-2 rounded-full">
+          {t('showingPage')} 1 {t('of')} 1
         </p>
       </div>
     </div>

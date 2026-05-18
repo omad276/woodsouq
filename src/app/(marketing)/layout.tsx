@@ -1,4 +1,4 @@
-import { Header, Footer } from '@/components/layout';
+import { Header, Footer, FloatingAddButton } from '@/components/layout';
 
 export default function MarketingLayout({
   children,
@@ -9,6 +9,7 @@ export default function MarketingLayout({
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">{children}</main>
+      <FloatingAddButton />
       <Footer />
     </div>
   );
