@@ -400,6 +400,14 @@ export const translations = {
     noProductsYet: 'No products listed yet.',
     noDescriptionProvided: 'No description provided.',
     noReviewsYet: 'No reviews yet.',
+    sendMessageTo: 'Send a message to',
+    messageSent: 'Message Sent!',
+    supplierWillRespond: 'The supplier will respond to your email soon.',
+    sendMessage: 'Send Message',
+    writeYourMessage: 'Write your message here...',
+    sending: 'Sending...',
+    enterYourName: 'Enter your name',
+    enterYourEmail: 'Enter your email',
 
     // Products Page
     woodProductsTitle: 'Wood Products',
@@ -902,6 +910,14 @@ export const translations = {
     noProductsYet: 'لا توجد منتجات مدرجة بعد.',
     noDescriptionProvided: 'لم يتم تقديم وصف.',
     noReviewsYet: 'لا توجد تقييمات بعد.',
+    sendMessageTo: 'إرسال رسالة إلى',
+    messageSent: 'تم إرسال الرسالة!',
+    supplierWillRespond: 'سيرد المورد على بريدك الإلكتروني قريباً.',
+    sendMessage: 'إرسال الرسالة',
+    writeYourMessage: 'اكتب رسالتك هنا...',
+    sending: 'جاري الإرسال...',
+    enterYourName: 'أدخل اسمك',
+    enterYourEmail: 'أدخل بريدك الإلكتروني',
 
     // Products Page
     woodProductsTitle: 'منتجات الخشب',

@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
 import { ListingCard } from '@/components/ListingCard';
-import { MapPin, Star, Globe, Building2, ArrowLeft, MessageSquare, Shield } from 'lucide-react';
+import { ContactSupplierDialog } from '@/components/ContactSupplierDialog';
+import { MapPin, Star, Globe, Building2, ArrowLeft, Shield } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import type { Supplier, Listing, Review } from '@/types';
 
@@ -94,10 +94,11 @@ export function SupplierDetailContent({
                     </div>
                   )}
                 </div>
-                <Button className="bg-wood hover:bg-wood-dark">
-                  <MessageSquare className="ltr:mr-2 rtl:ml-2 h-4 w-4" />
-                  {t('contactSupplier')}
-                </Button>
+                <ContactSupplierDialog
+                  supplierName={supplier.company_name}
+                  supplierId={supplier.id}
+                  sellerUserId={supplier.user_id}
+                />
               </div>
               {supplier.certifications && supplier.certifications.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-4">
