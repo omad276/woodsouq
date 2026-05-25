@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Sans_Arabic } from "next/font/google";
+import { Geist, Noto_Sans_Arabic, Playfair_Display, Cairo } from "next/font/google";
 import Script from "next/script";
 import { AuthProvider } from "@/components/auth";
 import { LanguageProvider } from "@/lib/i18n";
@@ -20,12 +20,28 @@ const notoArabic = Noto_Sans_Arabic({
   variable: "--font-noto-arabic",
 });
 
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-playfair",
+  weight: ["400", "600", "700"],
+});
+
+const cairo = Cairo({
+  subsets: ["latin", "arabic"],
+  display: "swap",
+  preload: false,
+  variable: "--font-cairo",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "WoodSouq - Global Wood Marketplace",
   description: "B2B and B2C platform for the timber industry. Connect with suppliers, manufacturers, designers, and buyers worldwide.",
   keywords: ["timber", "wood", "lumber", "marketplace", "B2B", "wholesale", "hardwood", "softwood"],
   manifest: "/manifest.json",
-  themeColor: "#2E7D32",
+  themeColor: "#3B1F0A",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -57,7 +73,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${geist.variable} ${notoArabic.variable} antialiased`}>
+      <body className={`${geist.variable} ${notoArabic.variable} ${playfairDisplay.variable} ${cairo.variable} antialiased`}>
         <ServiceWorkerRegistration />
         <LanguageProvider>
           <AuthProvider>

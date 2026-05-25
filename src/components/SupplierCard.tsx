@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, Star, Building2, BadgeCheck } from 'lucide-react';
+import { Star, Building2, BadgeCheck } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import type { Supplier } from '@/types';
 
@@ -65,11 +65,11 @@ export function SupplierCard({ supplier }: SupplierCardProps) {
   const isVerified = supplier.certifications && supplier.certifications.length > 0;
 
   return (
-    <Link href={`/suppliers/${supplier.id}`}>
-      <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 h-full rounded-2xl shadow-md border-0 bg-white">
+    <Link href={`/suppliers/${supplier.id}`} className="block stagger-item">
+      <Card className="overflow-hidden h-full rounded-[20px] border-[#E5D9C8] bg-white p-0 gap-0">
         <CardContent className="p-5">
           <div className="flex items-start gap-4">
-            <div className="w-16 h-16 relative rounded-xl overflow-hidden bg-muted flex-shrink-0 shadow-sm">
+            <div className="w-16 h-16 relative rounded-2xl overflow-hidden bg-[#F2EDE5] flex-shrink-0 shadow-[0_2px_8px_rgba(59,31,10,0.08)]">
               {supplier.logo_url ? (
                 <Image
                   src={logoUrl}
@@ -79,31 +79,31 @@ export function SupplierCard({ supplier }: SupplierCardProps) {
                   className="object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-wood/5">
-                  <Building2 className="h-8 w-8 text-wood/40" />
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#C8843A]/10 to-[#E8B87A]/10">
+                  <Building2 className="h-8 w-8 text-[#C8843A]/40" />
                 </div>
               )}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-foreground truncate text-base">
+                <h3 className="font-display font-bold text-[#1C0F05] truncate text-base tracking-tight">
                   {supplier.company_name}
                 </h3>
                 {isVerified && (
-                  <BadgeCheck className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                  <BadgeCheck className="h-5 w-5 text-[#C8843A] flex-shrink-0" />
                 )}
               </div>
-              <div className="flex items-center gap-1.5 mt-1.5 text-sm text-muted-foreground">
+              <div className="flex items-center gap-1.5 mt-1.5 text-sm text-[#7A5C42] font-body">
                 <span className="text-base">{getCountryFlag(supplier.country)}</span>
                 <span>{supplier.country}</span>
               </div>
               {supplier.rating !== undefined && (
-                <div className="flex items-center gap-1.5 mt-1.5 text-sm">
-                  <div className="flex items-center gap-1 bg-yellow-50 px-2 py-0.5 rounded-full">
-                    <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
-                    <span className="font-medium">{supplier.rating.toFixed(1)}</span>
+                <div className="flex items-center gap-1.5 mt-2 text-sm font-body">
+                  <div className="flex items-center gap-1 bg-[#FEF3C7] px-2.5 py-1 rounded-full">
+                    <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                    <span className="font-semibold text-[#92400E]">{supplier.rating.toFixed(1)}</span>
                   </div>
-                  <span className="text-muted-foreground">
+                  <span className="text-[#B09880]">
                     ({supplier.review_count} {t('reviews')})
                   </span>
                 </div>
@@ -111,18 +111,18 @@ export function SupplierCard({ supplier }: SupplierCardProps) {
             </div>
           </div>
           {supplier.description && (
-            <p className="text-sm text-muted-foreground line-clamp-2 mt-4 leading-relaxed min-h-[2.5rem]">
+            <p className="font-body text-sm text-[#7A5C42] line-clamp-2 mt-4 leading-relaxed min-h-[2.5rem]">
               {supplier.description}
             </p>
           )}
           {isVerified && (
-            <div className="flex flex-wrap gap-1.5 mt-4">
-              <Badge className="bg-blue-50 text-blue-700 hover:bg-blue-100 border-0 text-xs px-2 py-0.5 rounded-full">
+            <div className="flex flex-wrap gap-2 mt-4">
+              <Badge variant="accent" className="text-xs px-2.5 py-1">
                 <BadgeCheck className="h-3 w-3 mr-1" />
                 Verified
               </Badge>
               {supplier.certifications.slice(0, 2).map((cert, i) => (
-                <Badge key={i} variant="outline" className="text-xs px-2 py-0.5 rounded-full bg-gray-50">
+                <Badge key={i} variant="outline" className="text-xs px-2.5 py-1 bg-[#F2EDE5]">
                   {cert}
                 </Badge>
               ))}

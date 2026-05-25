@@ -9,6 +9,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair), 'Playfair Display', serif;
+  --font-body: var(--font-cairo), 'Cairo', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,68 +47,85 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  /* WoodSouq custom colors */
-  --color-wood: #8B5A2B;
-  --color-wood-dark: #5C3A1E;
-  --color-wood-accent: #C89B6D;
+  /* TimberLink custom colors */
+  --color-wood: #3B1F0A;
+  --color-wood-light: #6B3A1F;
+  --color-wood-accent: #C8843A;
+  --color-wood-accent-soft: #E8B87A;
 }
 
-/* WoodSouq Theme - Industrial Minimal + Natural Wood */
+/* TimberLink Theme - Refined Wood Design System */
 :root {
-  /* Primary Wood #8B5A2B */
-  --primary: #8B5A2B;
+  /* Primary Colors */
+  --primary: #3B1F0A;
+  --primary-light: #6B3A1F;
   --primary-foreground: #FFFFFF;
 
-  /* Dark Wood #5C3A1E */
-  --secondary: #5C3A1E;
+  /* Accent Colors */
+  --accent: #C8843A;
+  --accent-soft: #E8B87A;
+  --accent-foreground: #1C0F05;
+
+  /* Secondary */
+  --secondary: #6B3A1F;
   --secondary-foreground: #FFFFFF;
 
-  /* Background #F7F5F2 */
-  --background: #F7F5F2;
-  --foreground: #222222;
+  /* Backgrounds & Surfaces */
+  --background: #FAF7F2;
+  --foreground: #1C0F05;
+  --surface: #FFFFFF;
+  --surface-2: #F2EDE5;
 
   /* Cards */
   --card: #FFFFFF;
-  --card-foreground: #222222;
+  --card-foreground: #1C0F05;
 
   /* Popover */
   --popover: #FFFFFF;
-  --popover-foreground: #222222;
+  --popover-foreground: #1C0F05;
 
   /* Muted */
-  --muted: #F0EDE8;
-  --muted-foreground: #666666;
+  --muted: #F2EDE5;
+  --muted-foreground: #7A5C42;
 
-  /* Accent #C89B6D */
-  --accent: #C89B6D;
-  --accent-foreground: #222222;
+  /* Text Colors */
+  --text-primary: #1C0F05;
+  --text-secondary: #7A5C42;
+  --text-muted: #B09880;
 
   /* Destructive */
   --destructive: #DC2626;
 
-  /* Border #E5E5E5 */
-  --border: #E5E5E5;
-  --input: #E5E5E5;
-  --ring: #8B5A2B;
+  /* Border & Input */
+  --border: #E5D9C8;
+  --input: #E5D9C8;
+  --ring: #C8843A;
+
+  /* Shadow */
+  --shadow: rgba(59, 31, 10, 0.12);
+  --shadow-lg: rgba(59, 31, 10, 0.20);
+
+  /* Success */
+  --success: #4A7C59;
 
   /* Charts */
-  --chart-1: #8B5A2B;
-  --chart-2: #5C3A1E;
-  --chart-3: #C89B6D;
-  --chart-4: #A67C4E;
-  --chart-5: #D4B896;
+  --chart-1: #3B1F0A;
+  --chart-2: #6B3A1F;
+  --chart-3: #C8843A;
+  --chart-4: #E8B87A;
+  --chart-5: #4A7C59;
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
   /* Sidebar */
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #222222;
-  --sidebar-primary: #8B5A2B;
+  --sidebar-foreground: #1C0F05;
+  --sidebar-primary: #3B1F0A;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F7F5F2;
-  --sidebar-accent-foreground: #222222;
-  --sidebar-border: #E5E5E5;
-  --sidebar-ring: #8B5A2B;
+  --sidebar-accent: #FAF7F2;
+  --sidebar-accent-foreground: #1C0F05;
+  --sidebar-border: #E5D9C8;
+  --sidebar-ring: #C8843A;
 }
 
 @layer base {
@@ -115,37 +134,89 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-cairo), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   }
   html {
-    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-cairo), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   }
   html[dir="rtl"] {
-    font-family: var(--font-noto-arabic), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-cairo), var(--font-noto-arabic), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Headlines use Playfair Display */
+  h1, h2, h3, h4, h5, h6,
+  .font-display {
+    font-family: var(--font-playfair), 'Playfair Display', serif;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Custom utility classes for WoodSouq */
+/* Custom utility classes for TimberLink */
 @layer utilities {
+  /* Color utilities */
   .text-wood {
-    color: #8B5A2B;
+    color: #3B1F0A;
   }
-  .text-wood-dark {
-    color: #5C3A1E;
+  .text-wood-light {
+    color: #6B3A1F;
+  }
+  .text-wood-accent {
+    color: #C8843A;
   }
   .bg-wood {
-    background-color: #8B5A2B;
+    background-color: #3B1F0A;
   }
-  .bg-wood-dark {
-    background-color: #5C3A1E;
+  .bg-wood-light {
+    background-color: #6B3A1F;
   }
   .bg-wood-accent {
-    background-color: #C89B6D;
+    background-color: #C8843A;
+  }
+  .bg-wood-accent-soft {
+    background-color: #E8B87A;
+  }
+  .bg-surface {
+    background-color: #FFFFFF;
+  }
+  .bg-surface-2 {
+    background-color: #F2EDE5;
   }
   .border-wood {
-    border-color: #8B5A2B;
+    border-color: #3B1F0A;
   }
-  .hover\:bg-wood-dark:hover {
-    background-color: #5C3A1E;
+  .border-wood-accent {
+    border-color: #C8843A;
+  }
+  .hover\:bg-wood-light:hover {
+    background-color: #6B3A1F;
+  }
+  .hover\:bg-wood-accent:hover {
+    background-color: #C8843A;
+  }
+
+  /* Typography utilities */
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-body {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* Shadow utilities */
+  .shadow-timber {
+    box-shadow:
+      0 4px 16px rgba(59, 31, 10, 0.12),
+      0 1px 4px rgba(59, 31, 10, 0.06);
+  }
+  .shadow-timber-lg {
+    box-shadow:
+      0 12px 32px rgba(59, 31, 10, 0.12),
+      0 4px 12px rgba(59, 31, 10, 0.10);
+  }
+  .shadow-timber-xl {
+    box-shadow:
+      0 20px 48px rgba(59, 31, 10, 0.15),
+      0 8px 16px rgba(59, 31, 10, 0.10);
   }
 }
 
@@ -200,3 +271,387 @@ html[dir="rtl"] footer .grid { direction: rtl; }
 html[dir="rtl"] .grid { direction: rtl; }
 html[dir="rtl"] input[type="search"] { padding-left: 0.75rem; padding-right: 2.5rem; }
 html[dir="rtl"] [data-radix-popper-content-wrapper] { direction: rtl; }
+
+/* ================================
+   TimberLink Component Styles
+   ================================ */
+
+/* Product Cards */
+.product-card {
+  background: var(--surface);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 4px 16px var(--shadow),
+    0 1px 4px rgba(59, 31, 10, 0.06);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 32px var(--shadow),
+    0 4px 12px rgba(59, 31, 10, 0.10);
+}
+
+/* Favorite Button */
+.favorite-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(59, 31, 10, 0.15);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.05);
+}
+
+.favorite-btn.active {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+/* Primary Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #5C2E0A 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow:
+    0 6px 20px rgba(59, 31, 10, 0.35),
+    0 2px 6px rgba(59, 31, 10, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(59, 31, 10, 0.40);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(59, 31, 10, 0.30);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--primary);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+/* Status Badges */
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-open {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.badge-active {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-closed {
+  background: #F3F4F6;
+  color: #4B5563;
+}
+
+/* Search Bar */
+.search-bar {
+  background: var(--surface-2);
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px rgba(200, 132, 58, 0.12);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+/* App Header */
+.app-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--background);
+}
+
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.header-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.header-icon-btn:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 2px solid var(--background);
+  font-size: 10px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* Auction Timer */
+.auction-timer {
+  background: linear-gradient(135deg, var(--primary) 0%, #5C2E0A 100%);
+  border-radius: 10px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-text {
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-dot {
+  color: var(--accent-soft);
+  font-weight: 900;
+}
+
+/* Live pulse animation */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.live-indicator {
+  width: 8px;
+  height: 8px;
+  background: #EF4444;
+  border-radius: 50%;
+  animation: livePulse 1.5s ease infinite;
+}
+
+/* Profile Header */
+.profile-header {
+  background: linear-gradient(160deg, var(--primary) 0%, #5C2E0A 100%);
+  padding: 60px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(200, 132, 58, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(200, 132, 58, 0.10) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-shadow:
+    0 0 0 6px rgba(200, 132, 58, 0.20),
+    0 8px 24px rgba(0, 0, 0, 0.30);
+}
+
+.profile-stats-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 20px;
+  margin: -40px 16px 0;
+  box-shadow: 0 8px 32px var(--shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  position: relative;
+  z-index: 2;
+}
+
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Page Animations */
+.page-enter {
+  animation: pageEnter 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-enter {
+  animation: cardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Stagger animation for lists */
+.stagger-item {
+  opacity: 0;
+  animation: cardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.05s; }
+.stagger-item:nth-child(2) { animation-delay: 0.10s; }
+.stagger-item:nth-child(3) { animation-delay: 0.15s; }
+.stagger-item:nth-child(4) { animation-delay: 0.20s; }
+.stagger-item:nth-child(5) { animation-delay: 0.25s; }
+.stagger-item:nth-child(6) { animation-delay: 0.30s; }
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero gradient background */
+.hero-gradient {
+  background: linear-gradient(160deg, #1C0F05 0%, #3B1F0A 40%, #5C2E0A 70%, #2A1505 100%);
+  position: relative;
+}
+
+.hero-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(200, 132, 58, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(200, 132, 58, 0.10) 0%, transparent 50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Subtle wood grain texture overlay */
+.wood-texture {
+  position: relative;
+}
+
+.wood-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+}

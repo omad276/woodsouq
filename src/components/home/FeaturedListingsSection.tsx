@@ -15,13 +15,13 @@ export function FeaturedListingsSection({ listings }: FeaturedListingsSectionPro
   const { t, isRTL } = useLanguage();
 
   return (
-    <section className="py-16 bg-background">
+    <section className="py-20 bg-[#FAF7F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-wood-dark">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-[#1C0F05] tracking-tight">
             {t('featuredListings')}
           </h2>
-          <Button variant="ghost" className="text-wood" asChild>
+          <Button variant="ghost" className="text-[#C8843A] hover:text-[#3B1F0A] hover:bg-[#F2EDE5] font-body" asChild>
             <Link href="/marketplace">
               {t('viewAll')}
               <ArrowRight className={`h-4 w-4 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
@@ -35,8 +35,8 @@ export function FeaturedListingsSection({ listings }: FeaturedListingsSectionPro
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">{t('noListingsYet')}</p>
+          <div className="text-center py-16 bg-white rounded-[20px] border border-[#E5D9C8]">
+            <p className="font-body text-[#7A5C42]">{t('noListingsYet')}</p>
           </div>
         )}
       </div>

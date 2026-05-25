@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, Star } from 'lucide-react';
+import { MapPin, Star, Heart } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import type { Listing } from '@/types';
 
@@ -67,9 +67,9 @@ export function ListingCard({ listing }: ListingCardProps) {
   };
 
   return (
-    <Link href={href}>
-      <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 h-full rounded-2xl shadow-md border-0 bg-white">
-        <div className="aspect-[4/3] relative bg-muted">
+    <Link href={href} className="block stagger-item">
+      <Card className="overflow-hidden h-full rounded-[20px] border-[#E5D9C8] bg-white p-0 gap-0">
+        <div className="aspect-[4/3] relative bg-[#F2EDE5]">
           <Image
             src={imageUrl}
             alt={listing.title}
@@ -79,45 +79,56 @@ export function ListingCard({ listing }: ListingCardProps) {
           />
           {/* Category Pill Badge */}
           <Badge
-            className={`absolute top-3 bg-wood/90 hover:bg-wood text-white text-xs px-3 py-1 rounded-full shadow-sm ${isRTL ? 'right-3' : 'left-3'}`}
+            className={`absolute top-3 bg-gradient-to-br from-[#3B1F0A] to-[#5C2E0A] hover:from-[#3B1F0A] hover:to-[#5C2E0A] text-white text-xs px-3 py-1.5 rounded-full shadow-[0_2px_8px_rgba(59,31,10,0.25)] font-body font-medium ${isRTL ? 'right-3' : 'left-3'}`}
             variant="secondary"
           >
             {getCategoryLabel()}
           </Badge>
+          {/* Favorite Button */}
+          <button
+            className={`absolute top-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm shadow-[0_2px_8px_rgba(59,31,10,0.15)] border-0 flex items-center justify-center transition-all duration-200 hover:scale-105 hover:bg-white ${isRTL ? 'left-3' : 'right-3'}`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              // Handle favorite toggle
+            }}
+          >
+            <Heart className="h-4 w-4 text-[#7A5C42]" />
+          </button>
         </div>
         <CardContent className="p-4 pb-2">
-          <h3 className="font-bold text-foreground line-clamp-1 text-base">
+          <h3 className="font-display font-bold text-[#1C0F05] line-clamp-1 text-base tracking-tight">
             {listing.title}
           </h3>
-          <p className="text-sm text-muted-foreground line-clamp-2 mt-1.5 leading-relaxed">
+          <p className="font-body text-sm text-[#7A5C42] line-clamp-2 mt-1.5 leading-relaxed">
             {listing.description}
           </p>
-          <div className="flex items-center gap-1.5 mt-3 text-sm text-muted-foreground">
+          <div className="flex items-center gap-1.5 mt-3 text-sm text-[#B09880] font-body">
             <MapPin className="h-3.5 w-3.5" />
             <span>{listing.country_origin}</span>
           </div>
         </CardContent>
-        <CardFooter className="p-4 pt-2 flex items-center justify-between border-t border-gray-100">
+        <CardFooter className="p-4 pt-2 flex items-center justify-between border-t border-[#E5D9C8] bg-[#FAF7F2]/50">
           <div>
             {listing.price > 0 ? (
               <>
-                <p className="text-xl font-bold text-wood ltr-only">
+                <p className="text-xl font-display font-bold text-[#3B1F0A] ltr-only tracking-tight">
                   ${listing.price.toLocaleString()}
                 </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="font-body text-xs text-[#B09880] mt-0.5">
                   {t('per')} {listing.unit}
                 </p>
               </>
             ) : (
-              <span className="inline-block bg-wood/10 text-wood font-semibold text-sm px-3 py-1.5 rounded-full">
+              <span className="inline-block bg-gradient-to-br from-[#C8843A]/10 to-[#E8B87A]/10 text-[#C8843A] font-body font-semibold text-sm px-3 py-1.5 rounded-full border border-[#C8843A]/20">
                 {t('requestQuote')}
               </span>
             )}
           </div>
           {listing.seller && (
-            <div className="flex items-center gap-1 text-sm bg-yellow-50 px-2 py-1 rounded-full">
-              <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
-              <span className="font-medium">4.5</span>
+            <div className="flex items-center gap-1 text-sm bg-[#FEF3C7] px-2.5 py-1 rounded-full">
+              <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+              <span className="font-body font-semibold text-[#92400E]">4.5</span>
             </div>
           )}
         </CardFooter>
