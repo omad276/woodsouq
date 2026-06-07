@@ -41,6 +41,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# ML — generated artefacts (reproduce with acousticat_training.py)
+ml/*.joblib
+ml/__pycache__/
+ml/data/
+
 .vercel
 
 .vercel
